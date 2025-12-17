@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Scanner Kelompok</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+  </head>
+  <body>
+    <h2>Scan QR Kelompok</h2>
+
+    <div id="reader"></div>
+
+    <div id="result">
+      <span class="data-label">Data Terdeteksi:</span>
+      <span id="scan-text" class="data-value"></span>
+    </div>
+
+    <script>
+      function onScanSuccess(decodedText, decodedResult) {
+        // Tampilkan kotak hasil
+        const resultDiv = document.getElementById("result");
+        const resultText = document.getElementById("scan-text");
+
+        resultDiv.style.display = "block";
+        resultText.innerText = decodedText;
+
+        // Efek feedback sederhana (berkedip hijau saat sukses)
+        resultDiv.style.backgroundColor = "#e6ffed";
+        setTimeout(() => {
+          resultDiv.style.backgroundColor = "#ffffff";
+        }, 500);
+      }
+
+      function onScanFailure(error) {
+        // Scan gagal biasanya karena kamera goyang (diabaikan)
+      }
+
+      // Inisialisasi Scanner
+      let html5QrcodeScanner = new Html5QrcodeScanner("reader", {
+        fps: 10,
+        qrbox: { width: 250, height: 250 },
+        aspectRatio: 1.0,
+      });
+
+      html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+    </script>
+  </body>
+</html>
